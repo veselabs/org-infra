@@ -4,7 +4,7 @@ resource "github_membership" "veselyn" {
 }
 
 resource "github_organization_settings" "organization_settings" {
-  billing_email = "bot@veselabs.com"
+  billing_email = "billing@veselabs.com"
   description   = "Infrastructure from on-premise to cloud using DevOps practices"
 }
 
@@ -12,13 +12,13 @@ module "github_repository" {
   source = "./modules/github-repository"
 
   for_each = {
-    ".github"        = {}
-    bootstrap-infra  = { description = "Bootstrap infrastructure for foundational prerequisites" }
-    homelab-infra    = { description = "Homelab infrastructure for Kubernetes on Proxmox using Terraform, Packer, and Ansible" }
-    homelab-platform = { description = "Homelab platform for Kubernetes using FluxCD for GitOps deployment", deploy_key = true }
-    issues           = { has_issues = true }
-    issues-private   = { has_issues = true, visibility = "private" }
-    org-infra        = { description = "Organization infrastructure for GitHub resources and Tailscale networking" }
+    ".github"       = {}
+    bootstrap-infra = { description = "Bootstrap infrastructure for foundational prerequisites" }
+    home-infra      = { description = "Home infrastructure for Kubernetes on Proxmox using Terraform, Packer, and Ansible" }
+    home-platform   = { description = "Home platform for Kubernetes using FluxCD for GitOps deployment", deploy_key = true }
+    issues          = { has_issues = true }
+    issues-private  = { has_issues = true, visibility = "private" }
+    org-infra       = { description = "Organization infrastructure for GitHub resources and Tailscale networking" }
   }
 
   name           = each.key
@@ -57,7 +57,7 @@ resource "tailscale_acl" "acl" {
 
       // Define the tags which can be applied to devices and by which users.
       "tagOwners": {
-        "tag:homelab-pve": ["autogroup:admin"],
+        "tag:home-pve": ["autogroup:admin"],
       },
 
       // Define access control lists for users, groups, autogroups, tags,
@@ -106,7 +106,7 @@ resource "tailscale_dns_configuration" "dns_configuration" {
   override_local_dns = true
 
   search_paths = [
-    "homelab.veselabs.com",
+    "home.veselabs.com",
     "veselabs.com",
   ]
 
